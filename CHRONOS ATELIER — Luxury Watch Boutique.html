@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONOS ATELIER | Fine Horology & Luxury Timepieces</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0D',
+            charcoal: '#141417',
+            slateDark: '#1E1E24',
+            ivory: '#F8F6F2',
+            alabaster: '#FFFFFF',
+            champagne: '#C9A84C',
+            champagneLight: '#E0C578',
+            champagneDark: '#A3832D',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle luxury animations & utilities */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #E8D292 0%, #C9A84C 50%, #9E7E2B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .watch-card:hover .watch-svg-wrap {
+      transform: scale(1.05) translateY(-4px);
+    }
+
+    .watch-svg-wrap {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gentle second-hand tick simulation */
+    @keyframes sweepSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sweep-hand {
+      transform-origin: 100px 100px;
+      animation: sweepSlow 60s linear infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9A84C;
+      border-radius: 3px;
+    }
+
+    /* Toast notification animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-animate {
+      animation: toastIn 0.35s ease-out forwards;
+    }
+
+    /* Modal / Drawer transitions */
+    .backdrop-fade {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-slide {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-obsidian font-sans antialiased selection:bg-champagne selection:text-obsidian">
+
+  <!-- ===================== TOP ANNOUNCEMENT BAR ===================== -->
+  <div class="bg-obsidian border-b border-champagne/20 text-ivory/80 text-[11px] tracking-[0.2em] uppercase py-2 px-4 text-center">
+    Complimentary Insured Express Delivery &bull; Private Viewings in Chennai, Mumbai &amp; Bengaluru
+  </div>
+
+  <!-- ===================== STICKY NAVIGATION BAR ===================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full border border-champagne/60 flex items-center justify-center group-hover:border-champagne transition">
+          <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] text-ivory font-semibold block">CHRONOS</span>
+          <span class="text-[9px] tracking-[0.38em] text-champagne uppercase block mt-0.5">Atelier</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.2em] uppercase text-ivory/80">
+        <a href="#collections" class="hover:text-champagne transition-colors">Collections</a>
+        <a href="#craftsmanship" class="hover:text-champagne transition-colors">Craftsmanship</a>
+        <a href="#boutiques" class="hover:text-champagne transition-colors">Boutiques</a>
+        <a href="#journal" class="hover:text-champagne transition-colors">Journal</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <!-- Currency Toggle -->
+        <div class="flex items-center bg-charcoal border border-white/15 rounded-full p-0.5 text-[11px] font-medium">
+          <button id="curr-inr" onclick="setCurrency('INR')" class="px-2.5 py-1 rounded-full bg-champagne text-obsidian transition">INR ₹</button>
+          <button id="curr-usd" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-full text-ivory/70 hover:text-ivory transition">USD $</button>
+        </div>
+
+        <!-- Search Button -->
+        <button onclick="toggleSearchModal(true)" aria-label="Search timepieces" class="p-2 text-ivory/80 hover:text-champagne transition rounded-full hover:bg-white/5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Shopping Bag Button -->
+        <button onclick="toggleCartDrawer(true)" aria-label="Open shopping bag" class="relative p-2 text-ivory/80 hover:text-champagne transition rounded-full hover:bg-white/5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M6 8h12l1 12H5L6 8z" stroke-linejoin="round" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round" />
+          </svg>
+          <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-champagne text-obsidian text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Toggle menu" class="md:hidden p-2 text-ivory/80 hover:text-champagne transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-white/10 px-6 py-5 space-y-4">
+      <a href="#collections" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-champagne py-1">Collections</a>
+      <a href="#craftsmanship" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-champagne py-1">Craftsmanship</a>
+      <a href="#boutiques" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-champagne py-1">Boutiques</a>
+      <a href="#journal" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-champagne py-1">Journal</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="top" class="relative bg-obsidian text-ivory overflow-hidden">
+    <!-- Ambient radial lighting -->
+    <div class="pointer-events-none absolute -top-32 right-0 w-[600px] h-[600px] rounded-full bg-champagne/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-[400px] h-[400px] rounded-full bg-champagne/5 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-12 gap-12 items-center relative z-10">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-champagne/30 bg-champagne/5">
+          <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+          <span class="text-[11px] tracking-[0.25em] uppercase text-champagne">Haute Horlogerie &bull; Est. 1928</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-normal leading-[1.08] tracking-tight">
+          Timeless Precision,<br />
+          <span class="italic gold-gradient-text">Crafted for Generations</span>
+        </h1>
+
+        <p class="text-ivory/70 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+          Discover mechanical mastery housed in brushed titanium, 18k rose gold, and domed sapphire crystal. Every Chronos Atelier timepiece is individually regulated over 300 hours by master watchmakers.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#collections" class="w-full sm:w-auto px-8 py-4 rounded-full bg-champagne text-obsidian font-medium text-xs tracking-[0.2em] uppercase hover:bg-champagneLight transition shadow-lg shadow-champagne/15 text-center">
+            Explore Collection
+          </a>
+          <a href="#boutiques" class="w-full sm:w-auto px-8 py-4 rounded-full border border-champagne/50 text-ivory font-medium text-xs tracking-[0.2em] uppercase hover:bg-champagne/10 hover:border-champagne transition text-center">
+            Book a Private Viewing
+          </a>
+        </div>
+
+        <!-- Hero subtle specs strip -->
+        <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+          <div>
+            <p class="font-serif text-2xl text-champagne">72h</p>
+            <p class="text-[10px] tracking-[0.18em] uppercase text-ivory/50 mt-0.5">Power Reserve</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-champagne">COSC</p>
+            <p class="text-[10px] tracking-[0.18em] uppercase text-ivory/50 mt-0.5">Chronometer</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-champagne">300m</p>
+            <p class="text-[10px] tracking-[0.18em] uppercase text-ivory/50 mt-0.5">Depth Rated</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Flagship Chronograph Showcase (Sharp SVG) -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+          <!-- Outer decorative ring -->
+          <div class="absolute inset-0 rounded-full border border-champagne/20 animate-pulse"></div>
+          <div class="absolute inset-4 rounded-full border border-white/5"></div>
+          <!-- Flagship SVG Watch injected via JS -->
+          <div id="hero-watch-mount" class="w-64 h-64 sm:w-80 sm:h-80 drop-shadow-[0_25px_45px_rgba(201,168,76,0.22)]"></div>
+        </div>
+        <div class="mt-6 text-center">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-champagne">Flagship Edition</p>
+          <p class="font-serif text-xl text-ivory mt-1">Sovereign Calibre 09 Chronograph</p>
+          <button onclick="openQuickView('sovereign-09')" class="mt-2 text-xs text-ivory/70 underline underline-offset-4 hover:text-champagne transition">
+            Inspect Specifications
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURED COLLECTIONS ===================== -->
+  <section id="collections" class="py-20 sm:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-[11px] tracking-[0.3em] uppercase text-champagneDark font-medium mb-3">The Permanent Collection</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-obsidian font-normal">Curated Timepieces</h2>
+        <div class="w-16 h-px bg-champagne mx-auto mt-5 mb-5"></div>
+        <p class="text-obsidian/65 text-sm sm:text-base leading-relaxed">
+          From deep-sea chronometers to ultra-thin dress calibres, explore our signature creations crafted in limited annual allocations.
+        </p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="filter-bar" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+        <button onclick="filterWatches('All')" data-cat="All" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-obsidian text-ivory border border-obsidian transition">All</button>
+        <button onclick="filterWatches('Automatic')" data-cat="Automatic" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-transparent text-obsidian/70 border border-obsidian/20 hover:border-champagne hover:text-obsidian transition">Automatic</button>
+        <button onclick="filterWatches('Chronograph')" data-cat="Chronograph" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-transparent text-obsidian/70 border border-obsidian/20 hover:border-champagne hover:text-obsidian transition">Chronograph</button>
+        <button onclick="filterWatches('Dress')" data-cat="Dress" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-transparent text-obsidian/70 border border-obsidian/20 hover:border-champagne hover:text-obsidian transition">Dress</button>
+        <button onclick="filterWatches('Dive')" data-cat="Dive" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-transparent text-obsidian/70 border border-obsidian/20 hover:border-champagne hover:text-obsidian transition">Dive</button>
+      </div>
+
+      <!-- Watch Grid -->
+      <div id="watch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CRAFTSMANSHIP & HERITAGE ===================== -->
+  <section id="craftsmanship" class="py-20 sm:py-28 bg-obsidian text-ivory relative overflow-hidden">
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-champagne/5 blur-3xl rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left Text & Stats -->
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-[11px] tracking-[0.3em] uppercase text-champagne">Atelier Heritage</p>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-tight font-normal">
+            Engineered to Outlive<br /><span class="italic gold-gradient-text">Trends &amp; Decades</span>
+          </h2>
+          <p class="text-ivory/70 text-sm sm:text-base leading-relaxed">
+            Every bridge is hand-bevelled, every screw flame-blued, and every rotor machined from solid 22k gold or tungsten. Our in-house movements undergo rigorous thermal and positional testing before earning the Chronos Atelier seal.
+          </p>
+
+          <!-- Stat Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl text-champagne">-2/+2s</p>
+              <p class="text-[11px] tracking-[0.15em] uppercase text-ivory/60 mt-1">Daily Precision</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl text-champagne">2,000+</p>
+              <p class="text-[11px] tracking-[0.15em] uppercase text-ivory/60 mt-1">Vickers Sapphire</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl text-champagne">Lifetime</p>
+              <p class="text-[11px] tracking-[0.15em] uppercase text-ivory/60 mt-1">Movement Care</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Three Pillars Cards -->
+        <div class="lg:col-span-6 grid gap-5">
+          <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-champagne/40 transition flex gap-5 items-start">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-champagne" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v6M12 15v6M3 12h6M15 12h6" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl text-ivory">In-House Mechanical Calibres</h3>
+              <p class="text-ivory/65 text-sm mt-1.5 leading-relaxed">Free-sprung balance wheels with silicon hairsprings resist magnetic fields up to 15,000 Gauss for unwavering accuracy.</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-champagne/40 transition flex gap-5 items-start">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-champagne" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke-linejoin="round" />
+                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl text-ivory">Box-Domed Sapphire Crystal</h3>
+              <p class="text-ivory/65 text-sm mt-1.5 leading-relaxed">Triple-layer anti-reflective coating on both sides ensures razor-sharp legibility in bright coastal sun or dim evening light.</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-champagne/40 transition flex gap-5 items-start">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-champagne" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl text-ivory">Lifetime Servicing &amp; Warranty</h3>
+              <p class="text-ivory/65 text-sm mt-1.5 leading-relaxed">Complimentary ultrasonic case cleaning, pressure testing, and archival servicing at any Chronos Atelier salon worldwide.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BOUTIQUES & PRIVATE APPOINTMENT ===================== -->
+  <section id="boutiques" class="py-20 sm:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-[11px] tracking-[0.3em] uppercase text-champagneDark font-medium mb-3">Salons &amp; Private Viewings</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-obsidian font-normal">Visit Our Boutiques</h2>
+        <div class="w-16 h-px bg-champagne mx-auto mt-5 mb-5"></div>
+        <p class="text-obsidian/65 text-sm sm:text-base">
+          Experience our timepieces in an intimate lounge setting with a dedicated horologist, single-malt or espresso service, and bespoke strap fittings.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Boutique Cards -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Chennai Flagship -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-alabaster border border-obsidian/10 hover:border-champagne transition shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">Flagship Salon</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mt-1">Chennai &mdash; Nungambakkam</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-champagne/15 text-champagneDark text-[11px] font-medium">Open Today</span>
+            </div>
+            <p class="text-sm text-obsidian/70 mt-3 leading-relaxed">
+              No. 42, Khader Nawaz Khan Road, Nungambakkam, Chennai, Tamil Nadu 600006
+            </p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-xs text-obsidian/60">
+              <span>Mon &ndash; Sun: 10:30 AM &ndash; 8:30 PM</span>
+              <span>+91 44 2833 4900</span>
+            </div>
+          </div>
+
+          <!-- Mumbai -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-alabaster border border-obsidian/10 hover:border-champagne transition shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">Heritage Gallery</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mt-1">Mumbai &mdash; Kala Ghoda</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-champagne/15 text-champagneDark text-[11px] font-medium">Open Today</span>
+            </div>
+            <p class="text-sm text-obsidian/70 mt-3 leading-relaxed">
+              14 Rampart Row, Kala Ghoda, Fort, Mumbai, Maharashtra 400001
+            </p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-xs text-obsidian/60">
+              <span>Mon &ndash; Sun: 11:00 AM &ndash; 9:00 PM</span>
+              <span>+91 22 4091 2200</span>
+            </div>
+          </div>
+
+          <!-- Bengaluru -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-alabaster border border-obsidian/10 hover:border-champagne transition shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">Collector Lounge</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mt-1">Bengaluru &mdash; Lavelle Road</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-champagne/15 text-champagneDark text-[11px] font-medium">Open Today</span>
+            </div>
+            <p class="text-sm text-obsidian/70 mt-3 leading-relaxed">
+              Level 1, UB City Luxury Concierge, Vittal Mallya Road, Bengaluru 560001
+            </p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-xs text-obsidian/60">
+              <span>Mon &ndash; Sun: 11:00 AM &ndash; 8:30 PM</span>
+              <span>+91 80 4122 8800</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appointment Form -->
+        <div class="lg:col-span-6 bg-obsidian text-ivory p-7 sm:p-10 rounded-3xl border border-champagne/25 shadow-2xl">
+          <h3 class="font-serif text-3xl text-ivory">Book a Private Viewing</h3>
+          <p class="text-sm text-ivory/65 mt-2 mb-7">
+            Reserve a one-on-one session with our master horologists to inspect limited editions in person.
+          </p>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] tracking-[0.18em] uppercase text-champagne mb-1.5">Full Name</label>
+                <input type="text" required placeholder="Arjun Ramanathan" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory placeholder-ivory/35 text-sm focus:outline-none focus:border-champagne transition" />
+              </div>
+              <div>
+                <label class="block text-[11px] tracking-[0.18em] uppercase text-champagne mb-1.5">Phone / Email</label>
+                <input type="text" required placeholder="+91 98400 00000" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory placeholder-ivory/35 text-sm focus:outline-none focus:border-champagne transition" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] tracking-[0.18em] uppercase text-champagne mb-1.5">Preferred Boutique</label>
+                <select id="booking-boutique" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory text-sm focus:outline-none focus:border-champagne transition">
+                  <option value="Chennai — Nungambakkam">Chennai &mdash; Nungambakkam</option>
+                  <option value="Mumbai — Kala Ghoda">Mumbai &mdash; Kala Ghoda</option>
+                  <option value="Bengaluru — Lavelle Road">Bengaluru &mdash; Lavelle Road</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] tracking-[0.18em] uppercase text-champagne mb-1.5">Preferred Date</label>
+                <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory text-sm focus:outline-none focus:border-champagne transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] tracking-[0.18em] uppercase text-champagne mb-1.5">Timepiece of Interest</label>
+              <select id="booking-watch" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-ivory text-sm focus:outline-none focus:border-champagne transition">
+                <option value="Any / Multiple Pieces">General Collection Viewing</option>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full mt-2 py-4 rounded-full bg-champagne text-obsidian text-xs tracking-[0.22em] uppercase font-semibold hover:bg-champagneLight transition shadow-lg shadow-champagne/15">
+              Confirm Private Appointment
+            </button>
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="booking-confirmation" class="hidden text-center py-8 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-champagne/15 border border-champagne mx-auto flex items-center justify-center">
+              <svg class="w-7 h-7 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h4 class="font-serif text-3xl text-ivory">Appointment Requested</h4>
+            <p id="booking-confirm-text" class="text-sm text-ivory/75 max-w-sm mx-auto leading-relaxed"></p>
+            <button onclick="resetBookingForm()" class="mt-2 px-6 py-2.5 rounded-full border border-champagne/50 text-champagne text-xs tracking-[0.18em] uppercase hover:bg-champagne/10 transition">
+              Book Another Viewing
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JOURNAL SECTION ===================== -->
+  <section id="journal" class="py-20 bg-alabaster border-t border-obsidian/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="text-[11px] tracking-[0.3em] uppercase text-champagneDark font-medium mb-2">The Horology Journal</p>
+          <h2 class="font-serif text-4xl text-obsidian font-normal">Stories &amp; Insights</h2>
+        </div>
+        <a href="#collections" class="text-xs tracking-[0.2em] uppercase text-obsidian/70 hover:text-champagneDark underline underline-offset-4 transition">Explore Timepieces</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <article class="group p-6 rounded-2xl bg-ivory border border-obsidian/10 hover:border-champagne transition">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">Craftsmanship &bull; 5 Min Read</p>
+          <h3 class="font-serif text-2xl text-obsidian mt-3 group-hover:text-champagneDark transition">The Art of Guilloché Dial Engraving</h3>
+          <p class="text-sm text-obsidian/65 mt-2 leading-relaxed">How century-old rose engines carve hypnotic light-catching geometry into solid silver dials by hand.</p>
+        </article>
+        <article class="group p-6 rounded-2xl bg-ivory border border-obsidian/10 hover:border-champagne transition">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">Collecting &bull; 4 Min Read</p>
+          <h3 class="font-serif text-2xl text-obsidian mt-3 group-hover:text-champagneDark transition">Understanding Column-Wheel Chronographs</h3>
+          <p class="text-sm text-obsidian/65 mt-2 leading-relaxed">Why collectors prize the crisp tactile click of a traditional column wheel paired with a vertical clutch.</p>
+        </article>
+        <article class="group p-6 rounded-2xl bg-ivory border border-obsidian/10 hover:border-champagne transition">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">Care Guide &bull; 3 Min Read</p>
+          <h3 class="font-serif text-2xl text-obsidian mt-3 group-hover:text-champagneDark transition">Preserving Mechanical Watches in Coastal Climates</h3>
+          <p class="text-sm text-obsidian/65 mt-2 leading-relaxed">Essential gasket checks, humidity storage tips, and servicing intervals for collectors living by the sea.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER & FOOTER ===================== -->
+  <footer class="bg-obsidian text-ivory pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Newsletter Banner -->
+      <div class="pb-14 border-b border-white/10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <p class="text-[11px] tracking-[0.3em] uppercase text-champagne mb-2">Private Dispatch</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-ivory">Receive Early Access to Limited Allocations</h3>
+        </div>
+        <form onsubmit="handleNewsletterSubmit(event)" class="lg:col-span-6 flex flex-col sm:flex-row gap-3">
+          <input type="email" required placeholder="Enter your email address" class="flex-1 px-5 py-3.5 rounded-full bg-charcoal border border-white/15 text-ivory placeholder-ivory/40 text-sm focus:outline-none focus:border-champagne transition" />
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-champagne text-obsidian text-xs tracking-[0.2em] uppercase font-semibold hover:bg-champagneLight transition shrink-0">
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+      <!-- Footer Columns -->
+      <div class="py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+        <div class="col-span-2 md:col-span-1">
+          <span class="font-serif text-2xl tracking-[0.18em] text-ivory font-semibold block">CHRONOS</span>
+          <span class="text-[9px] tracking-[0.38em] text-champagne uppercase block mt-0.5 mb-4">Atelier</span>
+          <p class="text-ivory/55 text-xs leading-relaxed">
+            Independent fine watchmaking rooted in classical mechanical architecture and modern material science.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] tracking-[0.22em] uppercase text-champagne mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-ivory/65 text-xs">
+            <li><a href="#collections" onclick="filterWatches('Automatic')" class="hover:text-ivory transition">Automatic</a></li>
+            <li><a href="#collections" onclick="filterWatches('Chronograph')" class="hover:text-ivory transition">Chronographs</a></li>
+            <li><a href="#collections" onclick="filterWatches('Dress')" class="hover:text-ivory transition">Dress Watches</a></li>
+            <li><a href="#collections" onclick="filterWatches('Dive')" class="hover:text-ivory transition">Dive Instruments</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] tracking-[0.22em] uppercase text-champagne mb-4">Maison</h4>
+          <ul class="space-y-2.5 text-ivory/65 text-xs">
+            <li><a href="#craftsmanship" class="hover:text-ivory transition">Craftsmanship</a></li>
+            <li><a href="#boutiques" class="hover:text-ivory transition">Boutiques</a></li>
+            <li><a href="#journal" class="hover:text-ivory transition">Journal</a></li>
+            <li><a href="#boutiques" class="hover:text-ivory transition">Private Appointments</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[11px] tracking-[0.22em] uppercase text-champagne mb-4">Connect</h4>
+          <div class="flex items-center gap-3">
+            <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-ivory/70 hover:text-champagne hover:border-champagne transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href="#top" aria-label="YouTube" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-ivory/70 hover:text-champagne hover:border-champagne transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
+            </a>
+            <a href="#top" aria-label="Email" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-ivory/70 hover:text-champagne hover:border-champagne transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+          <p class="text-ivory/45 text-xs mt-4">concierge@chronosatelier.com</p>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ivory/45">
+        <p>&copy; 2026 CHRONOS ATELIER. All rights reserved.</p>
+        <p>Complimentary Insured Shipping &bull; Authenticity Certificate Included</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== QUICK VIEW MODAL ===================== -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeQuickView()" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-4xl bg-alabaster rounded-3xl overflow-hidden shadow-2xl border border-champagne/30 max-h-[92vh] overflow-y-auto">
+      <button onclick="closeQuickView()" aria-label="Close quick view" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-obsidian/10 hover:bg-obsidian hover:text-ivory flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+      <div id="quick-view-content" class="grid md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SEARCH MODAL ===================== -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-24 px-4">
+    <div onclick="toggleSearchModal(false)" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-xl bg-charcoal border border-champagne/30 rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+        <svg class="w-5 h-5 text-champagne" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="search-input" type="text" oninput="runSearch(this.value)" placeholder="Search by model, calibre, or style..." class="flex-1 bg-transparent text-ivory placeholder-ivory/40 text-sm focus:outline-none" />
+        <button onclick="toggleSearchModal(false)" class="text-ivory/60 hover:text-ivory text-xs uppercase tracking-widest">Close</button>
+      </div>
+      <div id="search-results" class="mt-3 max-h-72 overflow-y-auto space-y-2">
+        <p class="text-xs text-ivory/40 py-4 text-center">Start typing to explore our timepieces.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SLIDE-OVER SHOPPING BAG DRAWER ===================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-obsidian/70 backdrop-blur-sm"></div>
+    <aside class="absolute top-0 right-0 h-full w-full max-w-md bg-alabaster text-obsidian shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-obsidian/10 flex items-center justify-between bg-ivory">
+        <div>
+          <h3 class="font-serif text-2xl text-obsidian">Your Shopping Bag</h3>
+          <p class="text-[11px] text-champagneDark tracking-[0.15em] uppercase">Complimentary Insured Shipping</p>
+        </div>
+        <button onclick="toggleCartDrawer(false)" aria-label="Close bag" class="w-9 h-9 rounded-full hover:bg-obsidian/10 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Footer -->
+      <div id="cart-footer" class="p-6 border-t border-obsidian/10 bg-ivory space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-obsidian/70">Insured Express Delivery</span>
+          <span class="text-champagneDark font-medium">Complimentary</span>
+        </div>
+        <div class="flex items-center justify-between text-lg border-t border-obsidian/10 pt-3">
+          <span class="font-serif text-xl">Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-obsidian">₹0</span>
+        </div>
+        <button id="checkout-btn" onclick="handleCheckout()" class="w-full py-4 rounded-full bg-obsidian text-ivory text-xs tracking-[0.22em] uppercase font-medium hover:bg-champagne hover:text-obsidian transition">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Curated Watch Catalog Data
+    const WATCHES = [
+      {
+        id: 'sovereign-09',
+        name: 'Sovereign Calibre 09',
+        category: 'Chronograph',
+        movement: 'Automatic Column-Wheel',
+        caseSize: '41 mm',
+        priceINR: 685000,
+        priceUSD: 8200,
+        dialColor: '#121316',
+        accent: '#C9A84C',
+        bezel: '#1B1C20',
+        caseMetal: 'Brushed 18k Champagne Gold & Titanium',
+        powerReserve: '72 Hours',
+        waterResistance: '100m / 10 ATM',
+        strap: 'Hand-stitched Black Alligator Leather',
+        crystal: 'Box-Domed Anti-Reflective Sapphire',
+        hasSubdials: true,
+        isDive: false,
+      },
+      {
+        id: 'aurelia-thin',
+        name: 'Aurelia Ultra-Thin',
+        category: 'Dress',
+        movement: 'Manual-Wind In-House',
+        caseSize: '38 mm',
+        priceINR: 495000,
+        priceUSD: 5950,
+        dialColor: '#F4F1EA',
+        accent: '#A3832D',
+        bezel: '#C9A84C',
+        caseMetal: 'Polished 18k Yellow Gold',
+        powerReserve: '60 Hours',
+        waterResistance: '30m / 3 ATM',
+        strap: 'Chestnut Calfskin with Pin Buckle',
+        crystal: 'Flat Sapphire Crystal',
+        hasSubdials: false,
+        isDive: false,
+      },
+      {
+        id: 'nautilus-abyss',
+        name: 'Meridian Abyss 300',
+        category: 'Dive',
+        movement: 'Automatic Chronometer',
+        caseSize: '42 mm',
+        priceINR: 540000,
+        priceUSD: 6450,
+        dialColor: '#0E2235',
+        accent: '#E0C578',
+        bezel: '#0B1A28',
+        caseMetal: 'Grade 5 Brushed Titanium',
+        powerReserve: '70 Hours',
+        waterResistance: '300m / 30 ATM',
+        strap: 'Integrated Titanium Bracelet',
+        crystal: 'Thick Domed Sapphire (AR)',
+        hasSubdials: false,
+        isDive: true,
+      },
+      {
+        id: 'geneva-auto',
+        name: 'Atelier Classic 39',
+        category: 'Automatic',
+        movement: 'Self-Winding CA-12',
+        caseSize: '39 mm',
+        priceINR: 385000,
+        priceUSD: 4600,
+        dialColor: '#1E2421',
+        accent: '#C9A84C',
+        bezel: '#D4D4D8',
+        caseMetal: '316L Stainless Steel',
+        powerReserve: '68 Hours',
+        waterResistance: '50m / 5 ATM',
+        strap: 'Dark Espresso Saddle Leather',
+        crystal: 'Sapphire Front & Exhibition Back',
+        hasSubdials: false,
+        isDive: false,
+      },
+      {
+        id: 'valencia-chrono',
+        name: 'Valencia Bi-Compax',
+        category: 'Chronograph',
+        movement: 'Flyback Automatic',
+        caseSize: '40 mm',
+        priceINR: 720000,
+        priceUSD: 8650,
+        dialColor: '#EAE4D7',
+        accent: '#18181B',
+        bezel: '#27272A',
+        caseMetal: 'Brushed Steel & Ceramic Bezel',
+        powerReserve: '65 Hours',
+        waterResistance: '100m / 10 ATM',
+        strap: 'Cognac Perforated Racing Strap',
+        crystal: 'Box-Domed Sapphire Crystal',
+        hasSubdials: true,
+        isDive: false,
+      },
+      {
+        id: 'celeste-moon',
+        name: 'Céleste Perpetual',
+        category: 'Dress',
+        movement: 'Automatic Micro-Rotor',
+        caseSize: '39.5 mm',
+        priceINR: 890000,
+        priceUSD: 10700,
+        dialColor: '#101426',
+        accent: '#E0C578',
+        bezel: '#C9A84C',
+        caseMetal: '18k Rose-Champagne Gold',
+        powerReserve: '72 Hours',
+        waterResistance: '30m / 3 ATM',
+        strap: 'Midnight Navy Alligator Leather',
+        crystal: 'Double-Domed Sapphire Crystal',
+        hasSubdials: false,
+        isDive: false,
+      },
+      {
+        id: 'pelagic-bronze',
+        name: 'Pelagic Seafarer',
+        category: 'Dive',
+        movement: 'Automatic Chronometer',
+        caseSize: '41.5 mm',
+        priceINR: 460000,
+        priceUSD: 5500,
+        dialColor: '#1A1E1C',
+        accent: '#C9A84C',
+        bezel: '#8A6E29',
+        caseMetal: 'Marine-Grade CuSn8 Bronze',
+        powerReserve: '70 Hours',
+        waterResistance: '200m / 20 ATM',
+        strap: 'Vulcanized Charcoal Rubber',
+        crystal: 'Domed Sapphire Crystal',
+        hasSubdials: false,
+        isDive: true,
+      },
+      {
+        id: 'monarch-auto',
+        name: 'Monarch Sector Dial',
+        category: 'Automatic',
+        movement: 'COSC Automatic CA-07',
+        caseSize: '38.5 mm',
+        priceINR: 415000,
+        priceUSD: 4980,
+        dialColor: '#2B2B30',
+        accent: '#E0C578',
+        bezel: '#B8B8C2',
+        caseMetal: 'Satin-Brushed Steel',
+        powerReserve: '62 Hours',
+        waterResistance: '50m / 5 ATM',
+        strap: 'Slate Grey Nubuck Leather',
+        crystal: 'Anti-Reflective Sapphire',
+        hasSubdials: false,
+        isDive: false,
+      }
+    ];
+
+    // App State
+    let currency = 'INR';
+    let activeCategory = 'All';
+    let cart = [];
+
+    // Format currency helper
+    function formatPrice(watch) {
+      if (currency === 'INR') {
+        return '₹' + watch.priceINR.toLocaleString('en-IN');
+      }
+      return '$' + watch.priceUSD.toLocaleString('en-US');
+    }
+
+    function formatAmount(inrTotal, usdTotal) {
+      if (currency === 'INR') {
+        return '₹' + inrTotal.toLocaleString('en-IN');
+      }
+      return '$' + usdTotal.toLocaleString('en-US');
+    }
+
+    // Generate high-craft realistic SVG watch illustration
+    function createWatchSVG(w) {
+      const isLightDial = w.dialColor === '#F4F1EA' || w.dialColor === '#EAE4D7';
+      const indexColor = isLightDial ? '#18181B' : '#E8D292';
+      const subTextColor = isLightDial ? '#52525B' : '#A1A1AA';
+      const ticks = Array.from({ length: 12 }, (_, i) => {
+        const angle = i * 30;
+        const isMajor = i % 3 === 0;
+        return `<rect x="${isMajor ? 98.5 : 99.2}" y="30" width="${isMajor ? 3 : 1.6}" height="${isMajor ? 11 : 7}" rx="1" fill="${indexColor}" transform="rotate(${angle} 100 100)" />`;
+      }).join('');
+
+      const subdials = w.hasSubdials ? `
+        <circle cx="72" cy="100" r="18" fill="${isLightDial ? '#DFD8C8' : '#1B1D22'}" stroke="${w.accent}" stroke-width="0.8" />
+        <line x1="72" y1="100" x2="72" y2="87" stroke="${indexColor}" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="128" cy="100" r="18" fill="${isLightDial ? '#DFD8C8' : '#1B1D22'}" stroke="${w.accent}" stroke-width="0.8" />
+        <line x1="128" y1="100" x2="137" y2="105" stroke="${indexColor}" stroke-width="1.3" stroke-linecap="round"/>
+      ` : '';
+
+      const diveBezel = w.isDive ? `
+        <circle cx="100" cy="100" r="78" fill="none" stroke="${w.accent}" stroke-width="1.5" stroke-dasharray="3 11.7" opacity="0.8"/>
+        <polygon points="100,19 95,27 105,27" fill="${w.accent}"/>
+      ` : '';
+
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="strap-${w.id}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#17171A"/>
+              <stop offset="50%" stop-color="#2C2C32"/>
+              <stop offset="100%" stop-color="#121215"/>
+            </linearGradient>
+            <radialGradient id="dial-${w.id}" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="${w.dialColor}" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#050507" stop-opacity="${isLightDial ? '0.08' : '0.45'}"/>
+            </radialGradient>
+            <linearGradient id="bezel-${w.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${w.accent}"/>
+              <stop offset="50%" stop-color="${w.bezel}"/>
+              <stop offset="100%" stop-color="${w.accent}"/>
+            </linearGradient>
+          </defs>
+          <!-- Straps -->
+          <rect x="74" y="2" width="52" height="38" rx="6" fill="url(#strap-${w.id})" />
+          <rect x="74" y="160" width="52" height="38" rx="6" fill="url(#strap-${w.id})" />
+          <!-- Lugs -->
+          <path d="M62,36 L74,22 L76,42 Z" fill="${w.accent}" opacity="0.9"/>
+          <path d="M138,36 L126,22 L124,42 Z" fill="${w.accent}" opacity="0.9"/>
+          <path d="M62,164 L74,178 L76,158 Z" fill="${w.accent}" opacity="0.9"/>
+          <path d="M138,164 L126,178 L124,158 Z" fill="${w.accent}" opacity="0.9"/>
+          <!-- Crown -->
+          <rect x="180" y="92" width="8" height="16" rx="2.5" fill="url(#bezel-${w.id})"/>
+          <!-- Case Outer -->
+          <circle cx="100" cy="100" r="82" fill="url(#bezel-${w.id})" />
+          <circle cx="100" cy="100" r="76" fill="${w.bezel}" />
+          ${diveBezel}
+          <!-- Dial Face -->
+          <circle cx="100" cy="100" r="72" fill="${w.dialColor}" />
+          <circle cx="100" cy="100" r="72" fill="url(#dial-${w.id})" />
+          <!-- Minute track -->
+          <circle cx="100" cy="100" r="66" fill="none" stroke="${indexColor}" stroke-width="0.6" opacity="0.35"/>
+          ${ticks}
+          ${subdials}
+          <!-- Brand Text on Dial -->
+          <text x="100" y="68" text-anchor="middle" fill="${indexColor}" font-family="Cormorant Garamond, serif" font-size="8.5" letter-spacing="2.2" font-weight="600">CHRONOS</text>
+          <text x="100" y="76" text-anchor="middle" fill="${subTextColor}" font-family="Inter, sans-serif" font-size="4.2" letter-spacing="1.8">ATELIER</text>
+          <text x="100" y="138" text-anchor="middle" fill="${subTextColor}" font-family="Inter, sans-serif" font-size="4" letter-spacing="1.2">AUTOMATIC</text>
+          <!-- Hour Hand -->
+          <line x1="100" y1="100" x2="77" y2="78" stroke="${indexColor}" stroke-width="4" stroke-linecap="round"/>
+          <!-- Minute Hand -->
+          <line x1="100" y1="100" x2="132" y2="66" stroke="${indexColor}" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Second Hand -->
+          <g class="sweep-hand">
+            <line x1="100" y1="115" x2="100" y2="40" stroke="${w.accent}" stroke-width="1.1" stroke-linecap="round"/>
+          </g>
+          <!-- Center Pin -->
+          <circle cx="100" cy="100" r="4" fill="${w.accent}"/>
+          <circle cx="100" cy="100" r="1.5" fill="#0B0B0D"/>
+          <!-- Glass Reflection -->
+          <path d="M40,75 A70,70 0 0,1 145,44 A95,95 0 0,0 40,75 Z" fill="#FFFFFF" opacity="0.1"/>
+        </svg>
+      `;
+    }
+
+    // Render Hero Watch
+    function renderHeroWatch() {
+      const heroWatch = WATCHES[0];
+      document.getElementById('hero-watch-mount').innerHTML = createWatchSVG(heroWatch);
+    }
+
+    // Populate booking select dropdown
+    function populateBookingSelect() {
+      const select = document.getElementById('booking-watch');
+      WATCHES.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.name;
+        opt.textContent = `${w.name} (${w.category})`;
+        select.appendChild(opt);
+      });
+    }
+
+    // Render Watch Catalog Grid
+    function renderWatches() {
+      const grid = document.getElementById('watch-grid');
+      const filtered = activeCategory === 'All'
+        ? WATCHES
+        : WATCHES.filter(w => w.category === activeCategory);
+
+      grid.innerHTML = filtered.map(w => `
+        <article class="watch-card group bg-alabaster rounded-2xl border border-obsidian/10 hover:border-champagne transition-all duration-300 overflow-hidden flex flex-col shadow-sm hover:shadow-xl">
+          <!-- Dial Illustration Stage -->
+          <div onclick="openQuickView('${w.id}')" class="cursor-pointer relative bg-obsidian p-6 flex items-center justify-center aspect-square overflow-hidden">
+            <span class="absolute top-3 left-3 text-[9px] tracking-[0.22em] uppercase px-2.5 py-1 rounded-full bg-white/10 text-champagne backdrop-blur-sm">
+              ${w.category}
+            </span>
+            <div class="watch-svg-wrap w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]">
+              ${createWatchSVG(w)}
+            </div>
+            <div class="opacity-0 group-hover:opacity-100 transition duration-300 absolute inset-x-0 bottom-3 flex justify-center">
+              <span class="text-[10px] tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-champagne text-obsidian font-semibold">Quick View</span>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl text-obsidian font-medium leading-tight">${w.name}</h3>
+              <p class="text-xs text-obsidian/55 mt-1">${w.movement} &bull; ${w.caseSize}</p>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-obsidian/10">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-[0.15em] text-obsidian/45">Price</span>
+                <span class="font-semibold text-base text-obsidian">${formatPrice(w)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openQuickView('${w.id}')" class="py-2.5 rounded-full border border-obsidian/20 text-[10px] tracking-[0.16em] uppercase font-medium text-obsidian hover:border-champagne transition">
+                  Details
+                </button>
+                <button onclick="addToCart('${w.id}')" class="py-2.5 rounded-full bg-obsidian text-ivory text-[10px] tracking-[0.16em] uppercase font-medium hover:bg-champagne hover:text-obsidian transition">
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Category
+    function filterWatches(category) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-obsidian text-ivory border border-obsidian transition';
+        } else {
+          btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs tracking-[0.18em] uppercase font-medium bg-transparent text-obsidian/70 border border-obsidian/20 hover:border-champagne hover:text-obsidian transition';
+        }
+      });
+      renderWatches();
+    }
+
+    // Currency Toggle
+    function setCurrency(curr) {
+      currency = curr;
+      const inrBtn = document.getElementById('curr-inr');
+      const usdBtn = document.getElementById('curr-usd');
+      if (curr === 'INR') {
+        inrBtn.className = 'px-2.5 py-1 rounded-full bg-champagne text-obsidian transition';
+        usdBtn.className = 'px-2.5 py-1 rounded-full text-ivory/70 hover:text-ivory transition';
+      } else {
+        usdBtn.className = 'px-2.5 py-1 rounded-full bg-champagne text-obsidian transition';
+        inrBtn.className = 'px-2.5 py-1 rounded-full text-ivory/70 hover:text-ivory transition';
+      }
+      renderWatches();
+      renderCart();
+    }
+
+    // Quick View Modal
+    function openQuickView(id) {
+      const w = WATCHES.find(item => item.id === id);
+      if (!w) return;
+      const content = document.getElementById('quick-view-content');
+      content.innerHTML = `
+        <div class="bg-obsidian p-8 sm:p-12 flex items-center justify-center">
+          <div class="w-56 h-56 sm:w-72 sm:h-72 drop-shadow-[0_20px_35px_rgba(201,168,76,0.22)]">
+            ${createWatchSVG(w)}
+          </div>
+        </div>
+        <div class="p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-champagneDark font-semibold">${w.category} Collection</span>
+            <h3 class="font-serif text-3xl sm:text-4xl text-obsidian mt-1">${w.name}</h3>
+            <p class="text-xl font-semibold text-obsidian mt-2">${formatPrice(w)}</p>
+
+            <div class="mt-6 space-y-2.5 text-sm border-t border-obsidian/10 pt-4">
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Movement</span><span class="text-right font-medium">${w.movement}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Power Reserve</span><span class="text-right font-medium">${w.powerReserve}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Case Size</span><span class="text-right font-medium">${w.caseSize}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Case Material</span><span class="text-right font-medium">${w.caseMetal}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Water Resistance</span><span class="text-right font-medium">${w.waterResistance}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Strap</span><span class="text-right font-medium">${w.strap}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-obsidian/55">Crystal</span><span class="text-right font-medium">${w.crystal}</span></div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3">
+            <button onclick="addToCart('${w.id}'); closeQuickView();" class="w-full py-3.5 rounded-full bg-obsidian text-ivory text-xs tracking-[0.2em] uppercase font-medium hover:bg-champagne hover:text-obsidian transition">
+              Add to Shopping Bag
+            </button>
+            <p class="text-[11px] text-center text-obsidian/50">Includes 5-Year International Warranty &amp; Insured Delivery</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('quick-view-modal').classList.remove('hidden');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quick-view-modal').classList.add('hidden');
+    }
+
+    // Cart Functions
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      renderCart();
+      const w = WATCHES.find(item => item.id === id);
+      showToast(`${w.name} added to your bag.`);
+      toggleCartDrawer(true);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cart-badge');
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const container = document.getElementById('cart-items');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-obsidian/50">
+            <svg class="w-12 h-12 text-obsidian/20 mb-3" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path d="M6 8h12l1 12H5L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <p class="font-serif text-xl text-obsidian/70">Your bag is currently empty</p>
+            <p class="text-xs mt-1">Explore our curated horology collections.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let sumINR = 0;
+      let sumUSD = 0;
+
+      container.innerHTML = cart.map(item => {
+        const w = WATCHES.find(watch => watch.id === item.id);
+        sumINR += w.priceINR * item.qty;
+        sumUSD += w.priceUSD * item.qty;
+        return `
+          <div class="flex gap-4 p-3 rounded-2xl bg-ivory border border-obsidian/10">
+            <div class="w-20 h-20 rounded-xl bg-obsidian p-2 shrink-0 flex items-center justify-center">
+              ${createWatchSVG(w)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-serif text-lg leading-tight text-obsidian truncate">${w.name}</h4>
+                <button onclick="removeFromCart('${w.id}')" class="text-obsidian/35 hover:text-red-600 text-xs" aria-label="Remove">✕</button>
+              </div>
+              <p class="text-xs text-obsidian/55 mt-0.5">${w.caseSize} &bull; ${w.category}</p>
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex items-center border border-obsidian/20 rounded-full bg-alabaster">
+                  <button onclick="updateQty('${w.id}', -1)" class="w-7 h-7 text-sm hover:text-champagneDark">−</button>
+                  <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+                  <button onclick="updateQty('${w.id}', 1)" class="w-7 h-7 text-sm hover:text-champagneDark">+</button>
+                </div>
+                <span class="text-sm font-semibold text-obsidian">${formatPrice(w)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatAmount(sumINR, sumUSD);
+    }
+
+    function toggleCartDrawer(show) {
+      const drawer = document.getElementById('cart-drawer');
+      if (show) drawer.classList.remove('hidden');
+      else drawer.classList.add('hidden');
+    }
+
+    function handleCheckout() {
+      const orderNum = 'CA-' + Math.floor(100000 + Math.random() * 900000);
+      cart = [];
+      renderCart();
+      toggleCartDrawer(false);
+      showToast(`Order ${orderNum} confirmed! Our concierge will contact you shortly.`);
+    }
+
+    // Search Modal
+    function toggleSearchModal(show) {
+      const modal = document.getElementById('search-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        setTimeout(() => document.getElementById('search-input').focus(), 50);
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function runSearch(query) {
+      const resultsEl = document.getElementById('search-results');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        resultsEl.innerHTML = `<p class="text-xs text-ivory/40 py-4 text-center">Start typing to explore our timepieces.</p>`;
+        return;
+      }
+      const matches = WATCHES.filter(w =>
+        w.name.toLowerCase().includes(q) ||
+        w.category.toLowerCase().includes(q) ||
+        w.movement.toLowerCase().includes(q)
+      );
+      if (matches.length === 0) {
+        resultsEl.innerHTML = `<p class="text-xs text-ivory/50 py-4 text-center">No matching timepieces found.</p>`;
+        return;
+      }
+      resultsEl.innerHTML = matches.map(w => `
+        <button onclick="toggleSearchModal(false); openQuickView('${w.id}')" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition text-left">
+          <div class="w-11 h-11 rounded-lg bg-obsidian p-1 shrink-0">${createWatchSVG(w)}</div>
+          <div class="flex-1">
+            <p class="font-serif text-lg text-ivory leading-none">${w.name}</p>
+            <p class="text-[11px] text-ivory/55 mt-1">${w.category} &bull; ${w.caseSize}</p>
+          </div>
+          <span class="text-xs text-champagne font-medium">${formatPrice(w)}</span>
+        </button>
+      `).join('');
+    }
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Booking Form
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const boutique = document.getElementById('booking-boutique').value;
+      const date = document.getElementById('booking-date').value;
+      const watch = document.getElementById('booking-watch').value;
+
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-confirm-text').textContent =
+        `Your private viewing at ${boutique} on ${date} for ${watch} has been reserved. Our salon director will confirm shortly.`;
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+      showToast('Private viewing appointment requested.');
+    }
+
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('booking-form').classList.remove('hidden');
+    }
+
+    // Newsletter
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to the Chronos Atelier private dispatch.');
+    }
+
+    // Toast notification
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-animate pointer-events-auto bg-obsidian text-ivory border border-champagne/40 px-5 py-3 rounded-full shadow-2xl text-xs tracking-wide flex items-center gap-2.5';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-champagne"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeroWatch();
+      populateBookingSelect();
+      renderWatches();
+      renderCart();
+      // Default date picker to tomorrow
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      document.getElementById('booking-date').value = tomorrow;
+    });
+  </script>
+</body>
+</html>
